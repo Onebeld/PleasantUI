@@ -423,9 +423,11 @@ jobs:
           prompt-file: /tmp/prompts/prompt-1.txt
 
       - name: Save pass 1 response
+        env:
+          RESPONSE_FILE: ${{ steps.ai_pass1.outputs.response-file }}
         if: github.event.inputs.skip_ai_notes != 'true' && steps.ai_pass1.conclusion == 'success'
         run: |
-          cp "${{ steps.ai_pass1.outputs.response-file }}" /tmp/pass-1.txt || true
+          cp "$RESPONSE_FILE" /tmp/pass-1.txt || true
           sleep 65
 
       - name: AI pass 2 — diff batch 1
